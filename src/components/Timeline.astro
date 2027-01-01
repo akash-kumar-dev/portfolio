@@ -1,0 +1,86 @@
+---
+import { timeline } from '../data/site';
+---
+
+<ol>
+  {
+    timeline.map(({ when, title, text }, i) => (
+      <li class:list={{ now: i === 0 }}>
+        <p class="when muted">{when}</p>
+        <div>
+          <h3>{title}</h3>
+          <p class="muted">{text}</p>
+        </div>
+      </li>
+    ))
+  }
+</ol>
+
+<style>
+  ol {
+    list-style: none;
+  }
+
+  li {
+    position: relative;
+    display: grid;
+    grid-template-columns: 104px 1fr;
+    gap: 44px;
+    padding-bottom: 28px;
+  }
+
+  li:last-child {
+    padding-bottom: 0;
+  }
+
+  /* The line, from this dot to the next one. */
+  li:not(:last-child)::before {
+    content: '';
+    position: absolute;
+    left: 125px;
+    top: 12px;
+    bottom: -12px;
+    width: 1px;
+    background: var(--underline);
+  }
+
+  li::after {
+    content: '';
+    position: absolute;
+    left: 121px;
+    top: 8px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 1.5px solid var(--muted);
+  }
+
+  .now::after {
+    background: var(--text);
+    border-color: var(--text);
+  }
+
+  .when {
+    font-variant-numeric: tabular-nums;
+  }
+
+  h3 {
+    font-size: inherit;
+  }
+
+  @media (max-width: 560px) {
+    li {
+      display: block;
+      padding-left: 28px;
+    }
+
+    li:not(:last-child)::before {
+      left: 4px;
+    }
+
+    li::after {
+      left: 0;
+    }
+  }
+</style>

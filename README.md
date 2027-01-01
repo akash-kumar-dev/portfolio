@@ -1,8 +1,12 @@
-# React + Vite
+# Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+My personal site, live at [akashkumar.is-a.dev](https://akashkumar.is-a.dev). Built with [Astro](https://astro.build).
 
-Currently, two official plugins are available:
+```bash
+npm install
+npm run dev
+```
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- All the text and links are in `src/data/site.ts`.
+- The GitHub graph is read when the site is built. On the live site, `api/contributions.js` keeps it up to date.
+- The old version from college is tagged [`v1.0.0`](https://github.com/akash-kumar-dev/portfolio/tree/v1.0.0).

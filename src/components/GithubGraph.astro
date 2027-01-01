@@ -1,0 +1,89 @@
+---
+import { site } from '../data/site';
+import saved from '../data/contributions.json';
+import { fetchContributions, graph, summary } from '../lib/contributions.js';
+
+// If GitHub is down during a build, use the copy saved in the repo.
+const days = await fetchContributions(site.github).catch((error) => {
+  console.warn(`Using the saved GitHub graph: ${error.message}`);
+  return saved;
+});
+---
+
+<div class="graph" data-days={JSON.stringify(days)}>
+  <div data-svg set:html={graph(days)} />
+  <p class="muted" data-caption>{summary(days)}</p>
+</div>
+
+<script>
+  import { describe, graph, summary } from '../lib/contributions.js';
+
+  const root = document.querySelector<HTMLElement>('.graph')!;
+  const svg = root.querySelector<HTMLElement>('[data-svg]')!;
+  const caption = root.querySelector<HTMLElement>('[data-caption]')!;
+  let days: Parameters<typeof graph>[0] = JSON.parse(root.dataset.days!);
+
+  // Pointing at a day shows it in the line below the graph.
+  svg.addEventListener('pointerover', (event) => {
+    const i = (event.target as Element).getAttribute('data-i');
+    if (i) caption.textContent = describe(days[Number(i)]);
+  });
+  svg.addEventListener('pointerleave', () => {
+    caption.textContent = summary(days);
+  });
+
+  if (import.meta.env.PROD) {
+    fetch('/api/contributions')
+      .then((res) => (res.ok ? res.json() : null))
+      .then((fresh) => {
+        if (!Array.isArray(fresh) || fresh.length < 300) return;
+        days = fresh;
+        svg.innerHTML = graph(days);
+        caption.textContent = summary(days);
+      })
+      .catch(() => {});
+  }
+</script>
+
+<style>
+  .graph :global(svg) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .graph :global(text) {
+    fill: var(--muted);
+    font-size: 11px;
+  }
+  .graph :global(rect:hover) {
+    stroke: var(--text);
+    stroke-width: 1.5;
+  }
+  .graph :global(.l0) {
+    fill: var(--graph-0);
+  }
+  .graph :global(.l1) {
+    fill: var(--graph-1);
+  }
+  .graph :global(.l2) {
+    fill: var(--graph-2);
+  }
+  .graph :global(.l3) {
+    fill: var(--graph-3);
+  }
+  .graph :global(.l4) {
+    fill: var(--graph-4);
+  }
+  p {
+    margin-top: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+  @media (max-width: 600px) {
+    .graph :global(.months) {
+      display: none;
+    }
+    .graph :global(svg) {
+      margin-top: -10px;
+    }
+  }
+</style>

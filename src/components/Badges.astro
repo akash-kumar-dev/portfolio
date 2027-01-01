@@ -1,0 +1,47 @@
+---
+import { Image } from 'astro:assets';
+import { badges, site } from '../data/site';
+---
+
+<a href={`https://github.com/${site.github}?tab=achievements`} aria-label="My GitHub badges">
+  {
+    badges.map(({ name, text, image, times }) => (
+      <span class="badge" title={`${name}: ${text}`}>
+        <Image src={image} alt={name} width={128} height={128} />
+        {times && <span class="times">x{times}</span>}
+      </span>
+    ))
+  }
+</a>
+
+<style>
+  a {
+    display: inline-flex;
+    gap: 12px;
+    margin-top: 20px;
+    text-decoration: none;
+  }
+
+  .badge {
+    position: relative;
+  }
+
+  img {
+    display: block;
+    width: 56px;
+    height: 56px;
+  }
+
+  .times {
+    position: absolute;
+    right: -4px;
+    bottom: 0;
+    padding: 1px 6px;
+    border: 1px solid var(--line);
+    border-radius: 99px;
+    background: var(--raised);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+</style>
