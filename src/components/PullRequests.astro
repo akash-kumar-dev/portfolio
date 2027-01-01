@@ -1,0 +1,150 @@
+---
+import { Image } from 'astro:assets';
+import { pullRequests } from '../data/site';
+
+const month = (date: string) =>
+  new Date(date).toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+---
+
+<ul>
+  {
+    pullRequests.map(({ title, repo, number, merged, added, removed, logo }) => (
+      <li>
+        <a href={`https://github.com/${repo}/pull/${number}`}>
+          <Image src={logo} alt="" width={64} height={64} />
+          <div class="text">
+            <p class="muted">{repo}</p>
+            <h3>
+              {title} <span class="muted">#{number}</span>
+            </h3>
+            <p class="state">
+              <span class="merged">
+                <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+                  <path
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    d="M4 5.6v4.8M4.6 5.4c.9 1.9 2.7 2.9 5.4 3"
+                  />
+                  <g fill="none" stroke="currentColor" stroke-width="1.6">
+                    <circle cx="4" cy="3.6" r="1.8" />
+                    <circle cx="4" cy="12.4" r="1.8" />
+                    <circle cx="12" cy="8.5" r="1.8" />
+                  </g>
+                </svg>
+                Merged
+              </span>
+              <span class="muted">{month(merged)}</span>
+              <span class="lines">
+                <span class="added" aria-label={`${added} lines added`}>+{added.toLocaleString('en-US')}</span>
+                {removed > 0 && (
+                  <span class="removed" aria-label={`${removed} lines removed`}>
+                    &minus;{removed}
+                  </span>
+                )}
+              </span>
+            </p>
+          </div>
+        </a>
+      </li>
+    ))
+  }
+</ul>
+
+<style>
+  ul {
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--raised);
+    overflow: hidden;
+  }
+
+  li + li {
+    border-top: 1px solid var(--line);
+  }
+
+  a {
+    display: flex;
+    gap: 14px;
+    padding: 16px 20px 17px;
+    text-decoration: none;
+  }
+
+  a:focus-visible {
+    outline-offset: -3px;
+    border-radius: 12px;
+  }
+
+  img {
+    flex: none;
+    width: 32px;
+    height: 32px;
+    margin-top: 3px;
+    border-radius: 8px;
+  }
+
+  .text {
+    min-width: 0;
+  }
+
+  .text > .muted {
+    font-size: 14px;
+  }
+
+  h3 {
+    font-size: inherit;
+    line-height: 1.4;
+  }
+
+  h3 span {
+    font-weight: 400;
+  }
+
+  a:hover h3 {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+  }
+
+  .state {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 4px 12px;
+    margin-top: 9px;
+    font-size: 14px;
+  }
+
+  .merged {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    padding: 2px 11px 2px 8px;
+    border-radius: 99px;
+    background: var(--merged);
+    color: #fff;
+    font-weight: 500;
+  }
+
+  .lines {
+    display: inline-flex;
+    gap: 7px;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .added {
+    color: var(--added);
+  }
+
+  .removed {
+    color: var(--removed);
+  }
+
+  @media (max-width: 480px) {
+    a {
+      padding: 15px 16px 16px;
+    }
+  }
+</style>

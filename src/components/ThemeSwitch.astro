@@ -1,0 +1,44 @@
+<button type="button" data-theme-switch>
+  <span class="in-dark">Light mode</span><span class="in-light">Dark mode</span>
+</button>
+
+<script>
+  const root = document.documentElement;
+  const system = matchMedia('(prefers-color-scheme: dark)');
+
+  document.querySelector('[data-theme-switch]')!.addEventListener('click', () => {
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    root.dataset.theme = next;
+    // Going back to what the device uses means following the device again.
+    try {
+      if (next === (system.matches ? 'dark' : 'light')) localStorage.removeItem('theme');
+      else localStorage.setItem('theme', next);
+    } catch {}
+  });
+
+  system.addEventListener('change', () => {
+    let saved = null;
+    try {
+      saved = localStorage.getItem('theme');
+    } catch {}
+    if (!saved) root.dataset.theme = system.matches ? 'dark' : 'light';
+  });
+</script>
+
+<style>
+  button {
+    font: inherit;
+    color: var(--muted);
+    background: none;
+    border: 0;
+    padding: 6px 0;
+    cursor: pointer;
+  }
+  button:hover {
+    color: var(--text);
+  }
+  :global([data-theme='dark']) .in-light,
+  :global([data-theme='light']) .in-dark {
+    display: none;
+  }
+</style>
