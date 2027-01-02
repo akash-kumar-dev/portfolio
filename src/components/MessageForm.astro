@@ -1,0 +1,127 @@
+---
+import { site } from '../data/site';
+---
+
+<form action="https://api.web3forms.com/submit" method="POST" data-message-form>
+  <input type="hidden" name="access_key" value={site.formKey} />
+  <input type="hidden" name="subject" value="New message from your portfolio" />
+  <!-- People never see this box. Bots tick it, and their message is dropped. -->
+  <input type="checkbox" name="botcheck" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+  <label for="message">Message</label>
+  <textarea id="message" name="message" rows="4" required placeholder="A quick question, an idea, or just hi"></textarea>
+
+  <label for="email">Your email, so I can reply</label>
+  <div class="row">
+    <input id="email" type="email" name="email" required autocomplete="email" placeholder="you@example.com" />
+    <button type="submit">Send</button>
+  </div>
+
+  <p class="status" role="status"></p>
+</form>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>('[data-message-form]')!;
+  const button = form.querySelector('button')!;
+  const status = form.querySelector('.status')!;
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (button.disabled) return;
+    button.disabled = true;
+    button.textContent = 'Sending';
+    status.textContent = '';
+
+    try {
+      const response = await fetch(form.action, { method: 'POST', body: new FormData(form) });
+      const { success } = await response.json();
+      if (!success) throw new Error('Not sent');
+      form.reset();
+      status.textContent = 'Sent, thank you! I will reply by email.';
+    } catch {
+      // What they wrote stays in the form.
+      status.textContent = 'That did not send. Please try again, or use the Email link.';
+    }
+
+    button.disabled = false;
+    button.textContent = 'Send';
+  });
+</script>
+
+<style>
+  .trap {
+    display: none;
+  }
+
+  label {
+    display: block;
+    margin-bottom: 6px;
+    color: var(--muted);
+  }
+
+  textarea,
+  input {
+    width: 100%;
+    padding: 11px 14px;
+    border: 1px solid var(--field);
+    border-radius: 10px;
+    background: var(--raised);
+    color: var(--text);
+    font: inherit;
+  }
+
+  textarea {
+    display: block;
+    min-height: 112px;
+    margin-bottom: 16px;
+    resize: vertical;
+  }
+
+  ::placeholder {
+    color: var(--muted);
+    opacity: 1;
+  }
+
+  textarea:focus-visible,
+  input:focus-visible {
+    outline-offset: 0;
+    border-radius: 10px;
+  }
+
+  .row {
+    display: flex;
+    gap: 10px;
+  }
+
+  .row input {
+    flex: 1;
+    min-width: 0;
+  }
+
+  button {
+    flex: none;
+    min-width: 96px;
+    padding: 11px 18px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--text);
+    color: var(--bg);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  button:hover {
+    opacity: 0.88;
+  }
+
+  button:disabled {
+    opacity: 0.6;
+    cursor: default;
+  }
+
+  .status {
+    min-height: 25px;
+    margin-top: 12px;
+  }
+</style>

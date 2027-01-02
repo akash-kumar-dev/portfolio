@@ -3,7 +3,12 @@ import { Image } from 'astro:assets';
 import { badges, site } from '../data/site';
 ---
 
-<a href={`https://github.com/${site.github}?tab=achievements`} aria-label="My GitHub badges">
+<a
+  href={`https://github.com/${site.github}?tab=achievements`}
+  target="_blank"
+  rel="noopener"
+  aria-label="My GitHub badges"
+>
   {
     badges.map(({ name, text, image, times }) => (
       <span class="badge" title={`${name}: ${text}`}>
