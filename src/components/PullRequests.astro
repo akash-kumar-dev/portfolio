@@ -10,7 +10,7 @@ const month = (date: string) =>
   {
     pullRequests.map(({ title, repo, number, merged, added, removed, logo }) => (
       <li>
-        <a href={`https://github.com/${repo}/pull/${number}`}>
+        <a href={`https://github.com/${repo}/pull/${number}`} target="_blank" rel="noopener">
           <Image src={logo} alt="" width={64} height={64} />
           <div class="text">
             <p class="muted">{repo}</p>
