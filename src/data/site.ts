@@ -17,6 +17,8 @@ export const site = {
   description: 'AI Engineer. I love building things and playing with AI.',
   github: 'akash-kumar-dev',
   email: 'akashkumar.dev00@gmail.com',
+  // Web3Forms key for the message form. It is made to be public: it can only send messages to your inbox.
+  formKey: 'f3fbb1f0-356a-4296-b4a1-0877bd959611',
 };
 
 export const links = [
